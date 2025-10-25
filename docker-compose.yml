@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres_Fariz:
+    image: postgres:15
+    container_name: postgres_Fariz
+    env_file:
+      - .env
+    ports:
+      - "22064:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - postgres_network
+
+  pgadmin_Fariz:
+    image: dpage/pgadmin4
+    container_name: pgadmin_Fariz
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@ifunggul.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "44064:80"
+    depends_on:
+      - postgres_Fariz
+    networks:
+      - postgres_network
+
+volumes:
+  postgres_data:
+
+networks:
+  postgres_network:
+    driver: bridge

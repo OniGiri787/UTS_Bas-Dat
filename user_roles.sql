@@ -1,0 +1,23 @@
+-- 1️⃣ Buat role CRUD (backend_dev)
+CREATE ROLE backend_dev LOGIN PASSWORD 'backend123';
+GRANT CONNECT ON DATABASE postgres TO backend_dev;
+GRANT USAGE ON SCHEMA salam TO backend_dev;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA salam TO backend_dev;
+ALTER DEFAULT PRIVILEGES IN SCHEMA salam GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO backend_dev;
+
+-- 2️⃣ Buat role BI_DEV (read-only)
+CREATE ROLE bi_dev LOGIN PASSWORD 'bi123';
+GRANT CONNECT ON DATABASE postgres TO bi_dev;
+GRANT USAGE ON SCHEMA salam TO bi_dev;
+GRANT SELECT ON ALL TABLES IN SCHEMA salam TO bi_dev;
+ALTER DEFAULT PRIVILEGES IN SCHEMA salam GRANT SELECT ON TABLES TO bi_dev;
+
+-- 3️⃣ Buat role DATA_ENGINEER
+CREATE ROLE data_engineer LOGIN PASSWORD 'engineer123';
+GRANT CONNECT ON DATABASE postgres TO data_engineer;
+GRANT USAGE, CREATE ON SCHEMA salam TO data_engineer;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA salam TO data_engineer;
+ALTER DEFAULT PRIVILEGES IN SCHEMA salam GRANT ALL ON TABLES TO data_engineer;
+
+-- 4️⃣ Verifikasi role dan hak akses
+\du
